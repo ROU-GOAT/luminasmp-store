@@ -1,1 +1,1 @@
-{"cleanUrls": true, "trailingSlash": false, "rewrites": [{"source": "/player/:name", "destination": "/player"}]}
+{"cleanUrls": true, "trailingSlash": false, "rewrites": [{"source": "/player/:name", "destination": "/player"}], "redirects": [{"source": "/panel/:path*", "destination": "/", "permanent": false}, {"source": "/panel", "destination": "/", "permanent": false}]}

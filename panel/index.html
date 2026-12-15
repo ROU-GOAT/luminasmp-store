@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12061d">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff Panel - LuminaSMP</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Pixelify+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/panel.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="44" height="44"><span>Staff Panel</span></a>
+    <div class="who-bar" id="who" hidden>
+      <span class="live-dot" id="server-dot"></span><span class="soft num" id="server-info"></span>
+      <span class="role-chip" id="role-chip"></span>
+      <img id="me-head" alt="" width="32" height="32">
+      <b id="me-name"></b>
+      <button class="btn quiet small" id="logout" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wrap login" id="view-login" hidden>
+    <div class="window">
+      <div class="window-bar"><h2>staff.login</h2></div>
+      <form class="window-body form" id="login-form" autocomplete="on">
+        <p class="soft">Log in with your Minecraft name and panel password. No account yet? Press <b>Create account</b> on the staff panel post in our Discord.</p>
+        <label>Minecraft name<input id="login-name" name="username" autocomplete="username" maxlength="16" required spellcheck="false"></label>
+        <label>Password<input id="login-pass" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+        <button class="btn wide" type="submit">Continue</button>
+        <div id="login-msg" aria-live="polite"></div>
+      </form>
+      <form class="window-body form" id="code-form" hidden autocomplete="off">
+        <p>We sent a 6-digit code to <b>your Discord DMs</b>. Enter it below.</p>
+        <label>Login code<input id="login-code" inputmode="numeric" pattern="\d{6}" maxlength="6" required autocomplete="one-time-code" class="code"></label>
+        <button class="btn wide" type="submit">Log in</button>
+        <button class="btn quiet wide" type="button" id="code-back">Back</button>
+        <div id="code-msg" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+  <section class="app" id="view-app" hidden>
+    <nav class="side" id="nav" aria-label="Panel"></nav>
+    <div class="content" id="content"></div>
+  </section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/assets/panel.js?v=1"></script>
+</body>
+</html>

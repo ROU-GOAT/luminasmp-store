@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12061d">
+<meta name="robots" content="noindex, nofollow">
+<title>Set your password - LuminaSMP Staff Panel</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Pixelify+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/panel.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="" width="44" height="44"><span>Staff Panel</span></a></div></header>
+<main>
+  <section class="wrap login">
+    <div class="window">
+      <div class="window-bar"><h2>staff.setup</h2></div>
+      <form class="window-body form" id="setup-form" autocomplete="on">
+        <p id="setup-intro" class="soft">Checking your link...</p>
+        <input id="setup-user" name="username" autocomplete="username" hidden>
+        <label>New password<input id="setup-pass" type="password" name="new-password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+        <label>Repeat password<input id="setup-pass2" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+        <ul class="rules soft">
+          <li id="rule-len">At least 10 characters</li>
+          <li id="rule-name">Does not contain your Minecraft name</li>
+          <li id="rule-same">Both passwords match</li>
+        </ul>
+        <button class="btn wide" type="submit" id="setup-btn" disabled>Save password</button>
+        <div id="setup-msg" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/assets/setup.js?v=1"></script>
+</body>
+</html>
