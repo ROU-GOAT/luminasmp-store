@@ -17,6 +17,8 @@
   add(foot, "/player", "Player lookup");
   add(foot, "/bans", "Ban list");
   add(foot, "/terms", "Terms");
+  const cur = top && top.querySelector("[aria-current]");
+  if (cur) top.scrollLeft = cur.offsetLeft - top.offsetLeft - 16;
   const smalls = document.querySelectorAll(".foot small");
   const last = smalls[smalls.length - 1];
   if (last) last.innerHTML = 'Payments are processed by PayPal. All sales are final, see the <a href="/terms">Terms of Service</a>.';
