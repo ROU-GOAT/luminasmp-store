@@ -1,19 +1,19 @@
 const RANKS = [
   {
     id: "vip", short: "VIP", name: "Lumina VIP", tag: "VIP", color: "#6fd3ff", price: "5.99",
-    perks: ["VIP rank icon in chat, tab and above your head", "Lumina VIP role on Discord", "3 homes with /home (default players get 1)", "Aura cosmetic in 7 colours (/cosmetics)", "Footstep trails: sparkles, hearts, notes, flames, snow, cherry", "Reskins: Void Sword and Frost Fang (/reskin)", "/anvil, /grindstone, /smithingtable every 20 min", "/crafting every 10 min, /string every 12 min"]
+    perks: ["VIP rank icon in chat, tab and above your head", "Lumina VIP role on Discord", "3 homes with /home (default players get 1)", "Aura cosmetic in 7 colours (/cosmetics)", "Footstep trails: sparkles, hearts, notes, flames, snow, cherry", "Reskins: Void Sword, Frost Fang and the Frostbreaker mace with a Glacial Shatter kill animation (/reskin)", "/anvil, /grindstone, /smithingtable every 20 min", "/crafting every 10 min, /string every 12 min"]
   },
   {
     id: "vipplus", short: "VIP+", name: "Lumina VIP+", tag: "VIP+", color: "#3ddc84", price: "8.99",
-    perks: ["VIP+ rank icon in chat, tab and above your head", "Lumina VIP+ role on Discord", "9 homes with /home", "Aura, Orbit and all basic trails (/cosmetics)", "Reskins: Void Sword, Frost Fang and Tidecaller", "/anvil, /grindstone, /smithingtable every 10 min", "/crafting every 5 min, /string every 8 min"]
+    perks: ["VIP+ rank icon in chat, tab and above your head", "Lumina VIP+ role on Discord", "9 homes with /home", "Aura, Orbit and all basic trails (/cosmetics)", "Reskins: Void Sword, Frost Fang, Tidecaller and the Thornroot Maul with an Overgrowth kill animation", "/anvil, /grindstone, /smithingtable every 10 min", "/crafting every 5 min, /string every 8 min"]
   },
   {
     id: "mvp", short: "MVP", name: "Lumina MVP", tag: "MVP", color: "#ffd15c", price: "9.99", badge: "Best value",
-    perks: ["MVP rank icon in chat, tab and above your head", "Lumina MVP role on Discord", "16 homes with /home", "Halo, Aura, Orbit, Soul Fire and Ender trails (/cosmetics)", "6 kill effects: Firework, Thunder, Totem and more", "Reskins: Void Sword, Frost Fang, Tidecaller and Rose Saber", "Weekly Lumina Excavator: maxed 3x3 netherite pickaxe", "/anvil, /grindstone, /smithingtable every 5 min", "/crafting every 1 min, /string every 5 min", "Colours in chat"]
+    perks: ["MVP rank icon in chat, tab and above your head", "Lumina MVP role on Discord", "16 homes with /home", "Aura, Orbit, Soul Fire and Ender trails (/cosmetics)", "6 kill effects: Firework, Thunder, Totem and more", "Reskins incl. Rose Saber and the Sunforged Hammer, whose kill drops a giant hammer from the sky", "Weekly Lumina Excavator: maxed 3x3 netherite pickaxe", "/anvil, /grindstone, /smithingtable every 5 min", "/crafting every 1 min, /string every 5 min", "Colours in chat"]
   },
   {
     id: "mvpplus", short: "MVP+", name: "Lumina MVP+", tag: "MVP+", color: "#ff4dff", price: "13.99",
-    perks: ["MVP+ rank icon in chat, tab and above your head", "Lumina MVP+ role on Discord", "Unlimited homes with /home", "Light Wings plus every cosmetic and kill effect", "Rainbow colour for all cosmetics", "Every reskin incl. Celestial Blade and Eclipse Axe", "Weekly Lumina Excavator: maxed 3x3 netherite pickaxe", "No cooldowns on /anvil, /grindstone, /smithingtable, /crafting and /string", "Colours and formatting in chat"]
+    perks: ["MVP+ rank icon in chat, tab and above your head", "Lumina MVP+ role on Discord", "Unlimited homes with /home", "Light Wings plus every cosmetic and kill effect", "Rainbow colour for all cosmetics", "Every reskin incl. the Void Monarch mace with a black hole Singularity kill animation", "Weekly Lumina Excavator: maxed 3x3 netherite pickaxe", "No cooldowns on /anvil, /grindstone, /smithingtable, /crafting and /string", "Colours and formatting in chat"]
   }
 ];
 

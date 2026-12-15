@@ -94,12 +94,11 @@
         <div class="stage" id="p-stage" tabindex="0" role="group" aria-label="3D model of ${esc(p.name)}. Drag, or use the left and right arrow keys, to turn it."><span class="stage-note">Drag to turn.</span></div>
         <div class="window-body">
           <div class="profile-head"><h2 id="p-name">${esc(p.name)}</h2>${badge}</div>
-          <p>${p.online ? '<span class="dot on">Online now</span>' : `<span class="dot">Last seen ${esc(ago(p.lastSeen))}</span>`}${p.team ? ` <span class="team-tag">${esc(p.team)}</span>` : ""}</p>
+          <p>${p.online ? '<span class="dot on">Online now</span>' : `<span class="dot">Last seen ${esc(ago(p.lastSeen))}</span>`}</p>
           ${p.banned ? `<div class="banner err">This player is banned. <a href="/bans?name=${encodeURIComponent(p.name)}">See the ban</a></div>` : ""}
           <div class="stats">${stats.map(([k, v]) => `<div class="stat"><span>${k}</span><b class="num">${esc(v)}</b></div>`).join("")}</div>
           <dl class="facts">
             <div><dt>Rank</dt><dd>${esc(p.rankName)}</dd></div>
-            <div><dt>Team</dt><dd>${p.team ? `${esc(p.team)} (${p.teamSize}/4)` : "No team"}</dd></div>
             <div><dt>First joined</dt><dd>${esc(date(p.firstJoin))}</dd></div>
             <div><dt>Last seen</dt><dd>${p.online ? "Online now" : esc(date(p.lastSeen))}</dd></div>
           </dl>
@@ -188,19 +187,18 @@
       body.innerHTML = rows.length ? rows.map((r, i) => `<tr>
         <td class="num">${i + 1}</td>
         <td><a class="who" href="/player/${encodeURIComponent(r.name)}"><img src="${head(r.uuid, 24)}" alt="" loading="lazy">${esc(r.name)}</a></td>
-        <td>${r.team ? `<span class="team-tag">${esc(r.team)}</span>` : '<span class="soft">-</span>'}</td>
         <td class="val num">${esc(current.fmt(r))}</td>
         <td class="num">${r.kills.toLocaleString()}</td>
         <td class="num">${r.deaths.toLocaleString()}</td>
         <td class="num">${esc(hours(r.playtime))}</td>
-      </tr>`).join("") : '<tr><td colspan="7" class="soft">Nobody on this board yet.</td></tr>';
+      </tr>`).join("") : '<tr><td colspan="6" class="soft">Nobody on this board yet.</td></tr>';
       $("lb-note").textContent = current.id === "kd" ? "K/D only counts players with at least 10 kills." : `${data.players} players counted. Last updated ${ago(data.updated)}.`;
     }
     draw();
     let r;
     try { r = await get("/api/leaderboard"); } catch { r = { data: {} }; }
     if (!r.data.ok) {
-      body.innerHTML = '<tr><td colspan="7">The server is not reachable right now. Try again in a moment.</td></tr>';
+      body.innerHTML = '<tr><td colspan="6">The server is not reachable right now. Try again in a moment.</td></tr>';
       return;
     }
     data = r.data;
