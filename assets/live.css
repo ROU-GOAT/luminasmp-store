@@ -1,0 +1,51 @@
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lookup{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px;max-width:640px}
+.lookup input{flex:1;min-width:200px;background:var(--bg-deep);border:3px solid var(--outline);color:var(--ink);padding:10px 12px;font:inherit;font-size:1.2rem}
+.lookup input:focus{outline:0;border-color:var(--accent)}
+.profile{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:24px;align-items:start}
+.profile .stage{min-height:360px}
+.profile-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.profile-head h2{margin:0;font-size:2.4rem;line-height:1}
+.profile-head img{height:30px;width:auto;image-rendering:pixelated}
+.dot{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.dot::before{content:"";width:12px;height:12px;border:2px solid var(--outline);background:#777}
+.dot.on::before{background:var(--green);box-shadow:0 0 10px var(--green)}
+.dot.warn::before{background:var(--gold)}
+.dot.off::before{background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--bg-deep);border:3px solid var(--outline);padding:12px 14px;box-shadow:var(--bevel)}
+.stat span{display:block;color:var(--ink-soft);font-size:.95rem}
+.stat b{display:block;font-size:1.9rem;line-height:1.1}
+.bans td{vertical-align:middle}
+.bans .who{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bans .who img{width:24px;height:24px;image-rendering:pixelated;border:2px solid var(--outline)}
+.tag-state{display:inline-block;padding:1px 10px;border:2px solid var(--outline);font-weight:700;white-space:nowrap}
+.tag-state.active{background:#3b1220;color:var(--bad)}
+.tag-state.expired{background:#1f2a22;color:var(--ok)}
+.tag-state.revoked{background:#22223a;color:var(--snow-shade)}
+.pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:18px}
+.online-list{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
+.online-list a{display:inline-flex;align-items:center;gap:6px;background:var(--bg-deep);border:2px solid var(--outline);padding:2px 8px 2px 2px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.online-list img{width:20px;height:20px;image-rendering:pixelated}
+@media (max-width:760px){.profile{grid-template-columns:1fr}.profile .stage{min-height:300px}}
+.board td:first-child{width:52px}
+.board .val{font-weight:700;color:var(--accent)}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;margin:22px 0 26px}
+.podium .spot{background:var(--panel);border:3px solid var(--outline);box-shadow:var(--bevel);text-align:center;padding:14px 10px 12px;color:var(--ink);text-decoration:none;display:block}
+.podium .spot img{width:72px;height:72px;image-rendering:pixelated;display:block;margin:0 auto 8px}
+.podium .spot b{display:block;font-size:1.4rem;line-height:1.1;word-break:break-all}
+.podium .spot span{display:block;color:var(--ink-soft)}
+.podium .spot em{display:inline-block;font-style:normal;font-weight:700;padding:0 10px;margin-bottom:8px;border:2px solid var(--outline)}
+.podium .rank1{order:2;padding-top:26px}.podium .rank1 em{background:var(--gold);color:var(--on-accent)}
+.podium .rank2{order:1}.podium .rank2 em{background:#d8d8e8;color:var(--on-accent)}
+.podium .rank3{order:3}.podium .rank3 em{background:#d08a4a;color:var(--on-accent)}
+.team-tag{display:inline-block;background:var(--bg-deep);border:2px solid var(--outline);padding:0 8px;color:#c89bff;font-weight:700;white-space:nowrap}
+.staff-role{margin:28px 0 12px;display:flex;align-items:center;gap:12px}
+.staff-role img{height:28px;width:auto;image-rendering:pixelated}
+.staff-role h2{margin:0}
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.staff-card{background:var(--panel);border:3px solid var(--outline);box-shadow:var(--bevel);padding:14px;text-align:center;color:var(--ink);text-decoration:none;display:block}
+.staff-card img{width:96px;height:auto;image-rendering:pixelated;display:block;margin:0 auto 10px}
+.staff-card b{display:block;font-size:1.25rem;word-break:break-all}
+.staff-card .dot{justify-content:center;margin-top:6px;font-weight:400;color:var(--ink-soft)}
+@media (max-width:640px){.podium{gap:8px}.podium .spot{padding:10px 4px}.podium .spot img{width:44px;height:44px}.podium .spot b{font-size:1rem}.podium .rank1{padding-top:18px}}

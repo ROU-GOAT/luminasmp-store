@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12061d">
+<title>Store - LuminaSMP</title>
+<meta name="description" content="Ranks for LuminaSMP: Lumina VIP, VIP+, MVP and MVP+.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/store.css?v=8">
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="store-head">
+    <h1>Store</h1>
+    <p class="soft">Every rank lasts 30 days. Pick a rank, enter your code from /store in game and pay with PayPal. Buying again adds another 30 days. <b>All sales are final.</b></p>
+    <div id="banner"></div>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Ranks" id="tabs"></div>
+  <section class="window shop" data-scene="cave">
+    <div class="window-bar" style="grid-column:1/-1"><h2 id="rank-bar">rank.preview</h2></div>
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="3D player preview. Drag, or use the left and right arrow keys, to turn it.">
+      <span class="stage-tag" id="stage-tag"></span>
+      <span class="stage-note">Drag to turn.</span>
+    </div>
+    <div class="shop-info">
+      <h2 id="rname"></h2>
+      <ul class="perk-list" id="perks"></ul>
+      <div><span class="chip">30 days</span><span class="soft">Does not renew on its own.</span></div>
+      <div class="price num" id="price"></div>
+      <div class="who">
+        <label for="player">Checkout code</label>
+        <input id="player" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.15em">
+        <small id="who-note">Join <b>play.luminasmp.xyz</b> and type <b>/store</b> to get your code. The rank always goes to the account that made it.</small>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree"> <span>I agree to the <a href="/terms" target="_blank">Terms of Service</a>. All sales are final and there are no refunds. I ask for the rank to be delivered right away and understand that I lose my right of withdrawal once it is delivered.</span></label>
+      <button class="btn wide" id="buy" type="button"></button>
+      <p class="fine">Delivered automatically once your payment with the right note arrives, usually within a minute.</p>
+    </div>
+  </section>
+  <section class="window pay" id="pay" hidden aria-live="polite">
+    <div class="window-bar"><h2>checkout.paypal</h2></div>
+    <div class="window-body" id="pay-body"></div>
+  </section>
+  <section class="section reveal" id="compare" aria-labelledby="compare-title" data-scene="geode">
+    <h2 id="compare-title">Compare ranks</h2>
+    <p class="soft">Cooldowns are how long you wait between uses of each command.</p>
+    <div class="compare"><table>
+      <thead><tr><th>Perk</th><th>Default</th><th>VIP</th><th>VIP+</th><th>MVP</th><th>MVP+</th></tr></thead>
+      <tbody>
+        <tr><td>/anvil, /grindstone, /smithingtable</td><td>30 min</td><td>20 min</td><td>10 min</td><td>5 min</td><td class="yes">None</td></tr>
+        <tr><td>/crafting</td><td>30 min</td><td>10 min</td><td>5 min</td><td>1 min</td><td class="yes">None</td></tr>
+        <tr><td>Rank tag in chat</td><td class="no">-</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Rank role on Discord</td><td class="no">-</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Price</td><td class="no">Free</td><td>&euro;5.99 / 30 days</td><td>&euro;8.99 / 30 days</td><td>&euro;9.99 / 30 days</td><td>&euro;13.99 / 30 days</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="section band reveal" aria-labelledby="q-title" data-scene="deep">
+    <div><h2 id="q-title">Questions before you buy?</h2><p>All sales are final and ranks cannot be moved to another account. Read the <a href="/terms">Terms</a> first.</p></div>
+    <div class="row"><a class="btn" href="/support">Read the FAQ</a><a class="btn quiet" data-discord href="#">Ask on Discord</a></div>
+  </section>
+</div>
+</main>
+<script src="/assets/site.js?v=4"></script>
+<script src="/assets/extra.js?v=1"></script>
+<script src="/assets/player3d.js?v=7"></script>
+<script src="/assets/store.js?v=8"></script>
+</body>
+</html>

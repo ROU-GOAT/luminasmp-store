@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12061d">
+<title>Ban list - LuminaSMP</title>
+<meta name="description" content="Public list of bans on LuminaSMP with punishment IDs.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/live.css?v=1">
+</head>
+<body>
+<main>
+<div class="wrap page">
+  <h1>Ban list</h1>
+  <p class="soft">Every ban on LuminaSMP, newest first. Think a ban is wrong? Open a ticket on <a data-discord href="#">Discord</a> with the punishment ID.</p>
+  <form class="lookup" id="ban-search" role="search">
+    <label for="ban-name" class="sr">Filter by username</label>
+    <input id="ban-name" maxlength="17" placeholder="Filter by username" autocomplete="off" spellcheck="false">
+    <button class="btn" type="submit">Filter</button>
+    <button class="btn quiet" type="button" id="ban-clear" hidden>Show all</button>
+  </form>
+  <section class="window" aria-labelledby="bans-title">
+    <div class="window-bar"><h2 id="bans-title">punishments.bans</h2></div>
+    <div class="window-body">
+      <div class="compare"><table class="bans">
+        <thead><tr><th>ID</th><th>Player</th><th>Type</th><th>Reason</th><th>Date</th><th>Ends</th><th>Status</th></tr></thead>
+        <tbody id="bans"><tr><td colspan="7" class="soft">Loading bans...</td></tr></tbody>
+      </table></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+</div>
+</main>
+<script src="/assets/site.js?v=4"></script>
+<script src="/assets/extra.js?v=1"></script>
+<script src="/assets/live.js?v=1"></script>
+</body>
+</html>

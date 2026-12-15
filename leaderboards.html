@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12061d">
+<title>Leaderboards - LuminaSMP</title>
+<meta name="description" content="Top LuminaSMP players by playtime, kills, K/D and mob kills.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/live.css?v=2">
+</head>
+<body>
+<main>
+<div class="wrap page">
+  <h1>Leaderboards</h1>
+  <p class="soft">The top 25 players on LuminaSMP. Updated every 10 minutes.</p>
+  <div class="tabs" role="tablist" aria-label="Leaderboards" id="lb-tabs"></div>
+  <div class="podium" id="podium" aria-live="polite"></div>
+  <section class="window" aria-labelledby="lb-title">
+    <div class="window-bar"><h2 id="lb-title">stats.top</h2></div>
+    <div class="window-body">
+      <div class="compare"><table class="bans board">
+        <thead><tr><th>#</th><th>Player</th><th>Team</th><th id="lb-col">Value</th><th>Kills</th><th>Deaths</th><th>Playtime</th></tr></thead>
+        <tbody id="lb-body"><tr><td colspan="7" class="soft">Loading...</td></tr></tbody>
+      </table></div>
+      <p class="fine" id="lb-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<script src="/assets/site.js?v=4"></script>
+<script src="/assets/extra.js?v=2"></script>
+<script src="/assets/live.js?v=2"></script>
+</body>
+</html>

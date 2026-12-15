@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12061d">
+<title>LuminaSMP - Minecraft survival with raiding and teams</title>
+<meta name="description" content="LuminaSMP: Java survival with teams, raiding and ranks.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/live.css?v=1">
+</head>
+<body>
+<main class="has-sky">
+<div class="wrap hero-zone">
+  <section class="hero">
+    <div>
+      <img class="hero-logo" src="/wordmark.png?v=4" alt="LuminaSMP" width="640" height="83" data-glitch>
+      <h1>Raid. Build. Survive.</h1>
+      <p class="soft">Survival Minecraft with teams of four, raiding at any time and handy workstation commands. No whitelist, no application.</p>
+      <div class="address">
+        <span>Server address</span>
+        <b data-ip></b>
+        <button class="btn" type="button" data-copy-ip>Copy IP</button>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <a class="btn alt" href="/store">Visit the store</a>
+        <a class="btn quiet" href="/join">How to join</a>
+      </div>
+    </div>
+    <aside class="window" aria-labelledby="info-title">
+      <div class="window-bar"><h2 id="info-title">server.info</h2></div>
+      <div class="window-body">
+        <dl class="facts">
+          <div><dt>Status</dt><dd id="live-status"><span class="dot">Checking...</span></dd></div>
+          <div><dt>Players online</dt><dd id="live-online" class="num">-</dd></div>
+          <div><dt>TPS</dt><dd id="live-tps" class="num">-</dd></div>
+          <div><dt>Mode</dt><dd>Survival</dd></div>
+          <div><dt>Java address</dt><dd data-ip></dd></div>
+          <div><dt>Version</dt><dd data-version></dd></div>
+          <div><dt>Team limit</dt><dd>4 players</dd></div>
+          <div><dt>Whitelist</dt><dd>None</dd></div>
+        </dl>
+        <div class="online-list" id="live-players"></div>
+        <a class="btn wide" data-discord href="#">Join the Discord</a>
+      </div>
+    </aside>
+  </section>
+  <div class="console" aria-hidden="true"><code data-typer='["&gt; connecting to play.luminasmp.xyz", "[OK] world loaded: LuminaSMP"]'></code></div>
+</div>
+<div class="ground-gap"></div>
+<div class="wrap">
+  <section class="section reveal" aria-labelledby="modes-title" data-scene="cave">
+    <h2 id="modes-title">What you can play</h2>
+    <p class="soft">One survival world where anything can be raided.</p>
+    <div class="modes">
+      <article class="mode"><span class="tag">Live now</span><h3>LuminaSMP Survival</h3><p class="soft">Teams of up to four, raiding and griefing allowed at any time, and a fair gank limit.</p></article>
+      <article class="mode"><span class="tag">Java Edition</span><h3>Version <span data-version></span></h3><p class="soft">Join with Minecraft Java Edition. Performance and HUD mods are welcome.</p></article>
+    </div>
+  </section>
+  <section class="section reveal" aria-labelledby="features-title" data-scene="geode">
+    <h2 id="features-title">Close to vanilla, with more to do</h2>
+    <p class="soft">A few extras that make every day on the server smoother.</p>
+    <ul class="features">
+      <li><canvas data-icon="sword" width="12" height="12"></canvas><div><h3>Raiding allowed</h3><p>Raid and grief at any time, online or offline. Build your base to last.</p></div></li>
+      <li><canvas data-icon="anvil" width="12" height="12"></canvas><div><h3>Workstations anywhere</h3><p>Open an anvil, grindstone, smithing table or crafting table with a command.</p></div></li>
+      <li><canvas data-icon="emerald" width="12" height="12"></canvas><div><h3>Villagers never run out</h3><p>Villager trades restock right away, so your trading hall keeps working.</p></div></li>
+      <li><canvas data-icon="string" width="12" height="12"></canvas><div><h3>/string</h3><p>Fill your empty slots with free string to trade with villagers for emeralds. Ranks get it more often.</p></div></li>
+      <li><canvas data-icon="chat" width="12" height="12"></canvas><div><h3>Discord chat bridge</h3><p>Server chat and Discord talk to each other, so you never miss a message.</p></div></li>
+      <li><canvas data-icon="shield" width="12" height="12"></canvas><div><h3>Active staff</h3><p>Every punishment has an ID and a reason, and you can appeal through a ticket.</p></div></li>
+    </ul>
+  </section>
+  <section class="section window spotlight reveal" aria-labelledby="spot-title" data-scene="deep">
+    <div class="window-bar"><h2 id="spot-title">Lumina MVP+, no cooldowns at all</h2></div>
+    <div class="window-body">
+      <ul><li>/anvil, /grindstone and /smithingtable with no cooldown</li><li>/crafting with no cooldown</li><li>[MVP+] tag in chat</li><li>Lumina MVP+ role on Discord</li><li>Everything from VIP, VIP+ and MVP</li><li>Supports the server</li></ul>
+      <p class="num">&euro;13.99 for 30 days</p>
+      <div class="row"><a class="btn" href="/store#mvpplus">Get MVP+</a><a class="btn quiet" href="/store#compare">Compare all ranks</a></div>
+    </div>
+    <div class="stage" id="spot-stage" tabindex="0" role="group" aria-label="3D player preview. Drag, or use the left and right arrow keys, to turn it." style="--aura:rgb(255 77 255 / .3)"><span class="stage-note">Drag to turn.</span></div>
+  </section>
+  <section class="section band reveal" aria-labelledby="band-title">
+    <div><h2 id="band-title">The server lives in Discord</h2><p>News, support, ban appeals and giveaways are all there.</p></div>
+    <a class="btn" data-discord href="#">Join the Discord</a>
+  </section>
+</div>
+</main>
+<script src="/assets/site.js?v=4"></script>
+<script src="/assets/extra.js?v=1"></script>
+<script src="/assets/player3d.js?v=4"></script>
+<script src="/assets/live.js?v=1"></script>
+<script>Player3D.mount(document.getElementById("spot-stage"), { yaw: -30 });</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"cleanUrls": true, "trailingSlash": false, "rewrites": [{"source": "/player/:name", "destination": "/player"}]}

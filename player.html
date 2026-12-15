@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12061d">
+<title>Player lookup - LuminaSMP</title>
+<meta name="description" content="Look up a LuminaSMP player: rank, playtime, kills and deaths.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/live.css?v=1">
+</head>
+<body>
+<main>
+<div class="wrap page">
+  <h1>Player lookup</h1>
+  <p class="soft">Rank, playtime and fight stats for anyone who has played on LuminaSMP.</p>
+  <form class="lookup" id="lookup" role="search">
+    <label for="who" class="sr">Minecraft username</label>
+    <input id="who" maxlength="17" placeholder="Minecraft username" autocomplete="off" spellcheck="false">
+    <button class="btn" type="submit">Look up</button>
+  </form>
+  <div id="profile" aria-live="polite"></div>
+</div>
+</main>
+<script src="/assets/site.js?v=4"></script>
+<script src="/assets/extra.js?v=1"></script>
+<script src="/assets/player3d.js?v=7"></script>
+<script src="/assets/live.js?v=1"></script>
+</body>
+</html>
