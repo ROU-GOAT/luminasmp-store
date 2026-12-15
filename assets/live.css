@@ -54,7 +54,7 @@
 .creator-card img{width:96px;height:auto;image-rendering:pixelated;display:block}
 .creator-card b{font-size:1.2rem;word-break:break-all}
 .creator-card .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.creator-card.is-live{border-color:#ff4d5e}
+.creator-card.is-live{border-color:#ff4d5e;padding-top:36px}
 .live-badge{position:absolute;top:8px;left:8px;background:#ff2e44;color:#fff;font-weight:700;font-size:.8rem;padding:3px 8px;text-decoration:none;animation:livepulse 1.6s ease-in-out infinite}
 @keyframes livepulse{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){.live-badge{animation:none}}

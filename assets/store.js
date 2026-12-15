@@ -1,19 +1,28 @@
 const RANKS = [
   {
     id: "vip", short: "VIP", name: "Lumina VIP", tag: "VIP", color: "#6fd3ff", price: "5.99",
-    perks: ["VIP rank icon in chat, tab and above your head", "Lumina VIP role on Discord", "3 homes with /home (default players get 1)", "Aura cosmetic in 7 colours (/cosmetics)", "Footstep trails: sparkles, hearts, notes, flames, snow, cherry", "Reskins: Void Sword, Frost Fang and the Frostbreaker mace with a Glacial Shatter kill animation (/reskin)", "/anvil, /grindstone, /smithingtable every 20 min", "/crafting every 10 min, /string every 12 min"]
+    perks: ["VIP rank icon in chat, tab and above your head", "Lumina VIP role on Discord", "1 Cosmic and 1 Blade crate key every 30 days", "3 homes with /home (default players get 1)", "Aura cosmetic in 7 colours (/cosmetics)", "Footstep trails: sparkles, hearts, notes, flames, snow, cherry", "Reskins: Void Sword, Frost Fang and the Frostbreaker mace with a Glacial Shatter kill animation (/reskin)", "/anvil, /grindstone, /smithingtable every 20 min", "/crafting every 10 min, /string every 12 min"]
   },
   {
     id: "vipplus", short: "VIP+", name: "Lumina VIP+", tag: "VIP+", color: "#3ddc84", price: "8.99",
-    perks: ["VIP+ rank icon in chat, tab and above your head", "Lumina VIP+ role on Discord", "9 homes with /home", "Aura, Orbit and all basic trails (/cosmetics)", "Reskins: Void Sword, Frost Fang, Tidecaller and the Thornroot Maul with an Overgrowth kill animation", "/anvil, /grindstone, /smithingtable every 10 min", "/crafting every 5 min, /string every 8 min"]
+    perks: ["VIP+ rank icon in chat, tab and above your head", "Lumina VIP+ role on Discord", "2 Cosmic and 2 Blade crate keys every 30 days", "9 homes with /home", "Aura, Orbit and all basic trails (/cosmetics)", "Reskins: Void Sword, Frost Fang, Tidecaller and the Thornroot Maul with an Overgrowth kill animation", "/anvil, /grindstone, /smithingtable every 10 min", "/crafting every 5 min, /string every 8 min"]
   },
   {
     id: "mvp", short: "MVP", name: "Lumina MVP", tag: "MVP", color: "#ffd15c", price: "9.99", badge: "Best value",
-    perks: ["MVP rank icon in chat, tab and above your head", "Lumina MVP role on Discord", "16 homes with /home", "Aura, Orbit, Soul Fire and Ender trails (/cosmetics)", "6 kill effects: Firework, Thunder, Totem and more", "Reskins incl. Rose Saber and the Sunforged Hammer, whose kill drops a giant hammer from the sky", "Weekly Lumina Excavator: maxed 3x3 netherite pickaxe", "/anvil, /grindstone, /smithingtable every 5 min", "/crafting every 1 min, /string every 5 min", "Colours in chat"]
+    perks: ["MVP rank icon in chat, tab and above your head", "Lumina MVP role on Discord", "3 Cosmic and 3 Blade crate keys every 30 days", "16 homes with /home", "Aura, Orbit, Soul Fire and Ender trails (/cosmetics)", "6 kill effects: Firework, Thunder, Totem and more", "Reskins incl. Rose Saber and the Sunforged Hammer, whose kill drops a giant hammer from the sky", "Weekly Lumina Excavator: maxed 3x3 netherite pickaxe", "/anvil, /grindstone, /smithingtable every 5 min", "/crafting every 1 min, /string every 5 min", "Colours in chat"]
   },
   {
     id: "mvpplus", short: "MVP+", name: "Lumina MVP+", tag: "MVP+", color: "#ff4dff", price: "13.99",
-    perks: ["MVP+ rank icon in chat, tab and above your head", "Lumina MVP+ role on Discord", "Unlimited homes with /home", "Light Wings plus every cosmetic and kill effect", "Rainbow colour for all cosmetics", "Every reskin incl. the Void Monarch mace with a black hole Singularity kill animation", "Weekly Lumina Excavator: maxed 3x3 netherite pickaxe", "No cooldowns on /anvil, /grindstone, /smithingtable, /crafting and /string", "Colours and formatting in chat"]
+    perks: ["MVP+ rank icon in chat, tab and above your head", "Lumina MVP+ role on Discord", "4 Cosmic and 4 Blade crate keys every 30 days", "Unlimited homes with /home", "Light Wings plus every cosmetic and kill effect", "Rainbow colour for all cosmetics", "Every reskin incl. the Void Monarch mace with a black hole Singularity kill animation", "Weekly Lumina Excavator: maxed 3x3 netherite pickaxe", "No cooldowns on /anvil, /grindstone, /smithingtable, /crafting and /string", "Colours and formatting in chat"]
+  }
+,
+  {
+    id: "cosmic_keys", short: "Cosmic Keys", name: "3 Cosmic Crate Keys", tag: "KEYS", color: "#a64dff", price: "2.99", keys: true, model: "cosmic_key",
+    perks: ["Odds per key, exact:", "16 Bottles o' Enchanting: 22.00%", "16 Golden Carrots: 18.00%", "16 Iron Ingots: 16.00%", "4 Diamonds: 12.00%", "2 Golden Apples: 10.00%", "10 Crate Shards: 8.00%", "25 Crate Shards: 5.00%", "Totem of Undying: 4.00%", "Netherite Scrap: 2.50%", "Galaxy Trail (exclusive): 1.50%", "Supernova Kill Effect (exclusive): 1.00%", "Already own an exclusive? You get shards instead (60 shards = 1 key)", "Keys never expire. Open the crate at spawn"]
+  },
+  {
+    id: "blade_keys", short: "Blade Keys", name: "3 Blade Crate Keys", tag: "KEYS", color: "#ff3d5a", price: "2.99", keys: true, model: "blade_key",
+    perks: ["Odds per key, exact:", "16 Bottles o' Enchanting: 22.00%", "16 Iron Ingots: 18.00%", "16 Golden Carrots: 16.00%", "4 Diamonds: 12.00%", "8 Ender Pearls: 10.00%", "10 Crate Shards: 8.00%", "25 Crate Shards: 5.00%", "Netherite Scrap: 4.00%", "Totem of Undying: 2.50%", "Azurewake sword skin (exclusive): 1.50%", "Crimson Fang sword skin (exclusive): 1.00%", "Already own an exclusive? You get shards instead (60 shards = 1 key)", "Keys never expire. Open the crate at spawn"]
   }
 ];
 
@@ -25,13 +34,14 @@ let current = RANKS.find(r => r.id === location.hash.slice(1)) || RANKS[2];
 let verified = null;
 let checking = 0;
 const model = Player3D.mount($("stage"), { name: "", yaw: -28 });
+const keyView = typeof Item3D !== "undefined" ? Item3D.mount($("stage")) : null;
 
 function esc(s) {
   return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
 function tabs() {
-  $("tabs").innerHTML = RANKS.map(r => `<button class="tab" role="tab" type="button" aria-selected="${r.id === current.id}" data-id="${r.id}">${r.badge ? `<em>${r.badge}</em>` : ""}<b>${esc(r.short)}</b><span class="num">&euro;${r.price} / 30 days</span></button>`).join("");
+  $("tabs").innerHTML = RANKS.map(r => `<button class="tab" role="tab" type="button" aria-selected="${r.id === current.id}" data-id="${r.id}">${r.badge ? `<em>${r.badge}</em>` : ""}<b>${esc(r.short)}</b><span class="num">&euro;${r.price} / ${r.keys ? "3 keys" : "30 days"}</span></button>`).join("");
   $("tabs").querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
     current = RANKS.find(r => r.id === b.dataset.id);
     history.replaceState(null, "", location.search + "#" + current.id);
@@ -89,14 +99,21 @@ const NOTE = 'Join <b>play.luminasmp.xyz</b> and type <b>/store</b> to get your 
 function render() {
   tabs();
   $("rname").textContent = current.name;
-  $("rank-bar").textContent = `rank.${current.id}`;
+  $("rank-bar").textContent = current.keys ? `crate.${current.id.replace("_keys", "")}` : `rank.${current.id}`;
   $("perks").innerHTML = current.perks.map(p => `<li>${esc(p)}</li>`).join("");
-  $("price").innerHTML = `&euro;${current.price}<small>for 30 days</small>`;
+  $("price").innerHTML = `&euro;${current.price}<small>${current.keys ? "for 3 keys" : "for 30 days"}</small>`;
+  $("duration").innerHTML = current.keys ? '<span class="chip">One-time</span><span class="soft">Keys never expire.</span>' : '<span class="chip">30 days</span><span class="soft">Does not renew on its own.</span>';
   $("buy").textContent = verified ? `Get ${current.name} for ${verified}` : `Get ${current.name}`;
   $("buy").disabled = !verified || !$("agree").checked;
   $("stage").style.setProperty("--aura", current.color + "55");
+  const playerCanvas = $("stage").querySelector("canvas:not([data-item])");
+  if (keyView) {
+    keyView.show(current.keys ? current.model : null);
+    if (playerCanvas) playerCanvas.style.display = current.keys ? "none" : "block";
+  }
+  document.querySelector(".stage-note").textContent = current.keys ? "Drag to turn the key." : "Drag to turn.";
   $("stage-tag").style.setProperty("--tc", current.color);
-  $("stage-tag").innerHTML = `<img src="/badges/${current.id}.png" alt="[${esc(current.tag)}]" height="36"><span>${esc(verified || "Steve")}</span>`;
+  $("stage-tag").innerHTML = current.keys ? `<span>${esc(current.name.replace(/^3 /, "").replace(/s$/, ""))}</span>` : `<img src="/badges/${current.id}.png" alt="[${esc(current.tag)}]" height="36"><span>${esc(verified || "Steve")}</span>`;
 }
 
 async function check() {
@@ -154,7 +171,7 @@ function field(label, value, id) {
 
 function done(name) {
   clearInterval(poll);
-  $("pay-body").innerHTML = `<div class="banner ok">Payment received! The rank was given to <b>${esc(name)}</b>. Have fun on LuminaSMP.</div>`;
+  $("pay-body").innerHTML = `<div class="banner ok">Payment received! It was given to <b>${esc(name)}</b>. Have fun on LuminaSMP.</div>`;
   try { localStorage.removeItem("lumina_code"); } catch {}
 }
 
@@ -191,7 +208,7 @@ async function pay() {
     return;
   }
   $("pay-body").innerHTML = `
-    <p>Send <b>&euro;${esc(r.amount)}</b> for <b>${esc(r.display)}</b> to the PayPal below. The rank goes to <b>${esc(r.name)}</b>.</p>
+    <p>Send <b>&euro;${esc(r.amount)}</b> for <b>${esc(r.display)}</b> to the PayPal below. It goes to <b>${esc(r.name)}</b>.</p>
     <ol class="steps">
       <li>Open PayPal and choose <b>Send money</b>.</li>
       <li>Pick <b>Paying for an item or service</b> (Goods and Services).</li>
