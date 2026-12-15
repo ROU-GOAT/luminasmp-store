@@ -43,6 +43,47 @@ function code() {
   return $("player").value.trim().toUpperCase();
 }
 
+let creatorCodes = null;
+const creatorParam = (params.get("creator") || (() => { try { return localStorage.getItem("lumina_creator") || ""; } catch { return ""; } })()).toLowerCase();
+$("creator").value = creatorParam;
+
+function creator() {
+  return $("creator").value.trim().toLowerCase();
+}
+
+async function loadCreators() {
+  try {
+    const r = await (await fetch("/api/creators", { cache: "no-store" })).json();
+    creatorCodes = r && r.ok ? r.creators.map(c => ({ code: c.code, name: c.name })) : [];
+  } catch {
+    creatorCodes = [];
+  }
+  checkCreator();
+}
+
+function checkCreator() {
+  const c = creator();
+  const note = $("creator-note");
+  try { localStorage.setItem("lumina_creator", c); } catch {}
+  if (!c) {
+    $("creator").removeAttribute("aria-invalid");
+    note.innerHTML = 'Support a <a href="/creators">LuminaSMP creator</a>. It does not change the price.';
+    return true;
+  }
+  if (creatorCodes === null) return true;
+  const hit = creatorCodes.find(x => x.code === c);
+  if (hit) {
+    $("creator").removeAttribute("aria-invalid");
+    note.innerHTML = `Supporting <b>${esc(hit.name)}</b>. Thank you!`;
+    return true;
+  }
+  $("creator").setAttribute("aria-invalid", "true");
+  note.innerHTML = 'No creator uses that code. Check the <a href="/creators">creator list</a> or leave it empty.';
+  return false;
+}
+
+$("creator").addEventListener("input", checkCreator);
+
 const NOTE = 'Join <b>play.luminasmp.xyz</b> and type <b>/store</b> to get your code. The rank always goes to the account that made it.';
 
 function render() {
@@ -127,12 +168,16 @@ async function pay() {
     $("agree").focus();
     return;
   }
+  if (!checkCreator()) {
+    $("creator").focus();
+    return;
+  }
   const c = code();
   $("buy").disabled = true;
   $("buy").textContent = "Preparing checkout...";
   let r;
   try {
-    r = await (await fetch(`/api/reserve?rank=${current.id}&code=${encodeURIComponent(c)}`, { cache: "no-store" })).json();
+    r = await (await fetch(`/api/reserve?rank=${current.id}&code=${encodeURIComponent(c)}${creator() ? `&creator=${encodeURIComponent(creator())}` : ""}`, { cache: "no-store" })).json();
   } catch {
     r = { status: "offline" };
   }
@@ -181,4 +226,5 @@ addEventListener("hashchange", () => {
 
 render();
 check();
+loadCreators();
 ["vip", "vipplus", "mvp", "mvpplus"].forEach(id => { const i = new Image(); i.src = `/badges/${id}.png`; });

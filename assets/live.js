@@ -233,6 +233,38 @@
       </a>`).join("")}</div>`).join("");
   }
 
+  async function creators() {
+    const box = $("creators");
+    if (!box) return;
+    let r;
+    try { r = await get("/api/creators"); } catch { r = { data: {} }; }
+    if (!r.data.ok) {
+      box.innerHTML = '<div class="banner err">The server is not reachable right now. Try again in a moment.</div>';
+      return;
+    }
+    const list = r.data.creators || [];
+    if (!list.length) {
+      box.innerHTML = '<p class="soft">No creators yet. Be the first!</p>';
+      return;
+    }
+    const safe = u => /^https:\/\//i.test(u || "") ? u : "";
+    box.innerHTML = `<div class="creator-grid">${list.map(c => {
+      const channel = safe(c.channel);
+      const liveUrl = safe(c.liveUrl);
+      return `<div class="creator-card${c.live ? " is-live" : ""}">
+        ${c.live && liveUrl ? `<a class="live-badge" href="${esc(liveUrl)}" target="_blank" rel="noopener nofollow">LIVE on ${esc(c.livePlatform || "stream")}</a>` : ""}
+        <a href="/player/${encodeURIComponent(c.name)}"><img src="https://mc-heads.net/body/${encodeURIComponent(c.uuid)}/96" alt="" loading="lazy"></a>
+        <b>${esc(c.name)}</b>
+        <span class="chip">${esc(c.platform)}</span>
+        <span class="soft">${Number(c.supporters) || 0} supporter${Number(c.supporters) === 1 ? "" : "s"}</span>
+        <span class="soft">Code: <b>${esc(c.code)}</b></span>
+        <div class="row">${channel ? `<a class="btn quiet" href="${esc(channel)}" target="_blank" rel="noopener nofollow">Channel</a>` : ""}<a class="btn quiet" href="/store?creator=${encodeURIComponent(c.code)}">Support</a></div>
+      </div>`;
+    }).join("")}</div>`;
+  }
+
+  creators();
+  if ($("creators")) setInterval(creators, 60000);
   status();
   if ($("live-status")) setInterval(status, 30000);
   leaderboards();

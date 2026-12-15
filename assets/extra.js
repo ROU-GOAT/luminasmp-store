@@ -12,8 +12,10 @@
   const foot = document.querySelector(".foot nav");
   add(top, "/bans", "Bans");
   add(top, "/leaderboards", "Leaderboards");
+  add(top, "/creators", "Creators");
   add(foot, "/leaderboards", "Leaderboards");
   add(foot, "/staff", "Staff");
+  add(foot, "/creators", "Creators");
   add(foot, "/player", "Player lookup");
   add(foot, "/bans", "Ban list");
   add(foot, "/terms", "Terms");
